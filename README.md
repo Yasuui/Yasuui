@@ -14,7 +14,7 @@ AI automation developer in Toronto. I build AI products for small businesses, an
 
 | Project | What it does | Status |
 | --- | --- | --- |
-| [Workflow Friction Mapper](https://github.com/Yasuui/workflow-friction-mapper) | A chat agent that reads a workflow you share and returns a grounded brief: friction, bottlenecks and one first move. | [Live](https://workflow-friction-mapper.vercel.app), open source |
+| [Workflow Friction Mapper](https://github.com/Yasuui/workflow-friction-mapper) | Map a workflow, compare revisions and test a proposed change with a step-by-step checklist. | [Live](https://workflow-friction-mapper.vercel.app), open source |
 | [HarnessGrade](https://github.com/Yasuui/harness-grade) | Scores the instruction files around a coding agent (AGENTS.md, Cursor rules, skills) on a deterministic rubric. | Scoring library; CLI and per-rule ablation in progress |
 | [Hermes Community Skills](https://github.com/Yasuui/hermes-community-skills) | A provenance-aware registry for finding and checking community agent skills. | [Live](https://hermes-community-skills.vercel.app) |
 | [Hermes Mobile](https://github.com/Yasuui/hermes-mobile) | The bridge from my retired multi-agent setup. | Retired; [why I stopped](lab/notes/2026-10-25-retiring-my-agent-crew.md) |
