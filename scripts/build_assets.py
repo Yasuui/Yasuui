@@ -317,24 +317,27 @@ def card_mapper(th: Theme) -> str:
 
 def card_harness(th: Theme) -> str:
     out = card_shell(
-        th, title="HarnessGrade", kind="DEV TOOL · TYPESCRIPT",
-        line1="Grade the harness, not the model: scores",
-        line2="AGENTS.md, Cursor rules and skills, 0–100.",
-        status=("BUILDING", th.build, False),
-        chips=["deterministic", "doc-cited critique", "MIT"], rid="gh",
+        th, title="harness-grade", kind="DEV TOOL · TYPESCRIPT",
+        line1="What Claude Code, Codex and Antigravity",
+        line2="really load, and whether it is still true.",
+        status=("OPEN SOURCE", th.live, False),
+        chips=["CLI", "GitHub Action", "142 repos tested"], rid="gh",
     )
-    dims = ["map", "disclose", "verify", "cursor", "codex", "fit", "contract", "example", "guard"]
-    for i, d in enumerate(dims):
-        cx = 338 + (i % 3) * 92
-        cy = 180 + (i // 3) * 24
-        out += (f'<rect x="{cx-42}" y="{cy-14}" width="84" height="20" rx="10" fill="{th.panel_hi}" '
-                f'stroke="{th.stroke_hi}" class="cell" style="animation-delay:{i*0.25:.2f}s"/>'
-                + t(cx, cy + 0.8, d, 13, th.muted, family=MONO, anchor="middle", weight=500))
-    out += t(32, 214, "9 weighted dimensions", 13, th.faint, family=MONO)
-    style = (f"@keyframes cell{{0%,70%,100%{{stroke:{th.stroke_hi}}}10%,30%{{stroke:{th.accent}}}}}"
-             ".cell{animation:cell 4.5s ease-in-out infinite}")
-    return svg(CARD_W, CARD_H, "HarnessGrade",
-               "A grid of the nine rubric dimensions HarnessGrade scores.", out, style)
+    # vercel/next.js AGENTS.md: 33,882 bytes, against each agent's limit (site/data/example.json)
+    total = 33882
+    for i, (name, kept) in enumerate([("claude", 33882), ("codex", 32768), ("antigravity", 24000)]):
+        y = 178 + i * 22
+        x0, w = 430, 138
+        seen = w * kept / total
+        out += t(x0 - 12, y + 6, name, 13, th.muted, family=MONO, anchor="end", weight=500)
+        out += f'<rect x="{x0}" y="{y}" width="{seen:.1f}" height="11" rx="2" fill="{th.muted}"/>'
+        if kept < total:
+            out += (f'<rect x="{x0 + seen + 2:.1f}" y="{y}" width="{max(w - seen - 2, 2):.1f}" height="11" rx="2" '
+                    f'fill="none" stroke="{th.accent}" stroke-width="1.5"/>')
+    out += t(32, 214, "next.js AGENTS.md, by agent", 13, th.faint, family=MONO)
+    return svg(CARD_W, CARD_H, "harness-grade",
+               "How much of the next.js AGENTS.md file each coding agent keeps: Claude Code all of it, "
+               "Codex 32,768 of 33,882 bytes, Antigravity 24,000.", out)
 
 
 def card_hermes(th: Theme) -> str:
