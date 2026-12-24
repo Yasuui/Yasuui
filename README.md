@@ -14,7 +14,7 @@
 
 ## Proof of work
 
-Open source, live, and built the way I'd build for a team.
+Open source, tested, and built the way I'd build for a team.
 
 <p>
   <a href="https://github.com/Yasuui/cadd-watch"><picture>
@@ -27,7 +27,7 @@ Open source, live, and built the way I'd build for a team.
   </picture></a>
   <a href="https://github.com/Yasuui/harness-grade"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-harness-grade-dark.svg">
-    <img alt="HarnessGrade: deterministic scoring of the instruction files around coding agents" src="assets/card-harness-grade-light.svg" width="49%">
+    <img alt="harness-grade: what Claude Code, Codex and Antigravity really load from a repo, and whether it is still true" src="assets/card-harness-grade-light.svg" width="49%">
   </picture></a>
   <a href="https://github.com/Yasuui/hermes-community-skills"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-hermes-skills-dark.svg">
@@ -37,10 +37,10 @@ Open source, live, and built the way I'd build for a team.
 
 | Project | In one line | Try it |
 | --- | --- | --- |
-| [**CADD Watch**](https://github.com/Yasuui/cadd-watch) | A GitHub Action reads CADD's supply on 5 chains every day, requires two independent RPCs to agree, and commits an immutable snapshot that a Next.js site turns into citable pages. | [Dashboard](https://cadd-watch.vercel.app) · [latest.json](https://cadd-watch.vercel.app/data/latest.json) · [Colab](https://colab.research.google.com/github/Yasuui/cadd-watch/blob/main/notebooks/cadd_watch.ipynb) |
-| [**Workflow Friction Mapper**](https://github.com/Yasuui/workflow-friction-mapper) | An agent that turns a plain-language process into steps, costs and a 30-day plan. Gemini via Vercel AI Gateway, with a tested rule-based fallback when the model fails. | [Live tool](https://workflow-friction-mapper.vercel.app) |
-| [**HarnessGrade**](https://github.com/Yasuui/harness-grade) | Scores `AGENTS.md`, Cursor rules and skills on a 9-part rubric the model can't inflate, then adds a critique that cites the files. | Scoring library; CLI next |
-| [**Hermes Community Skills**](https://github.com/Yasuui/hermes-community-skills) | A generated catalog of agent skills that only marks provenance as verified when the repo has evidence for it. | [Source](https://github.com/Yasuui/hermes-community-skills) |
+| [**CADD Watch**](https://github.com/Yasuui/cadd-watch) | A GitHub Action reads CADD's supply on 5 chains every day, checks each number against a second independent RPC, flags any day where only one answered, and commits an immutable snapshot that a Next.js site turns into citable pages. | [Dashboard](https://cadd-watch.vercel.app) · [latest.json](https://cadd-watch.vercel.app/data/latest.json) · [Colab](https://colab.research.google.com/github/Yasuui/cadd-watch/blob/main/notebooks/cadd_watch.ipynb) |
+| [**Workflow Friction Mapper**](https://github.com/Yasuui/workflow-friction-mapper) | An agent that turns a plain-language process into steps, costs and a 30-day plan. Gemini via Vercel AI Gateway, with a reply checker and a rule-based fallback, both covered by an offline eval. | [Live tool](https://workflow-friction-mapper.vercel.app) |
+| [**harness-grade**](https://github.com/Yasuui/harness-grade) | Shows whether Claude Code, Codex and Antigravity get the same instructions from a repo, and which lines are no longer true. In 25 of 119 well-known repos, at least one agent gets nothing, misses a file or loses the end of one. | `npx github:Yasuui/harness-grade owner/repo` |
+| [**Hermes Community Skills**](https://github.com/Yasuui/hermes-community-skills) | A catalog of agent skills where nothing can call itself verified: the owner has to approve that exact version, and one changed byte breaks it. | [Source](https://github.com/Yasuui/hermes-community-skills) |
 
 <p>
   <a href="https://cadd-watch.vercel.app"><img alt="CADD Watch last snapshot" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcadd-watch.vercel.app%2Fdata%2Flatest.json&query=%24.date&label=cadd-watch%20last%20snapshot&color=2F5BEA&style=flat-square"></a>
